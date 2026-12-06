@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 AlExecutor 2.0
+# 🧠 AlExecutor 3.0
 
 ### ⚡ Fully offline AI chat studio that runs on your own computer ⚡
 
@@ -17,27 +17,22 @@
 
 ---
 
-## ✨ What's new in 2.0
-
-AlExecutor used to answer one hard-coded question. Now it is a full chat app with a modern web interface. 🎉
+## ✨ Features (v3)
 
 | | Feature |
 |---|---|
-| 💬 | **Live streaming chat**: words appear as the AI writes them |
-| 💾 | **Saved chats**: every chat is stored in the `chats/` folder, searchable, deletable |
-| ▶️ | **Run code in one click**: Python and JavaScript blocks get a **Run** button (that's the "Executor") |
-| 🎨 | **Syntax highlighting + Copy** on every code block |
-| 🧩 | **6 ready-made modes**: Assistant, Code Expert, Explain Simply, Bug Hunter, Game Ideas, Python Runner |
-| 🎛️ | **Settings panel**: creativity, top_p, top_k, repeat penalty, answer length, run timeout, custom system prompt |
-| 🔄 | **Regenerate** and **✏️ Edit** your last message |
-| ⏹ | **Stop button** (or press `Esc`) |
-| 📎 | **Attach a file** (or drag & drop) and ask about it |
-| ⬇️ | **Export a chat** to Markdown |
-| 🌗 | **Dark / light theme** |
-| ⚡ | **Speed meter**: tokens per second after every answer |
-| 🧠 | **Smart memory**: when the context fills up, the oldest messages are dropped automatically |
-| 🎮 | **GPU auto-fallback**: if the GPU fails, it switches to CPU by itself |
-| 🔒 | **Secure by design**: local only (127.0.0.1), secret token, blocks other websites |
+| ▶️ | **Live code runner**: Python and JavaScript blocks get a **Run** button with a real terminal: live output, **keyboard input** for `input()` programs, stop button, exit code and time |
+| 🤖 | **Auto-run (agent mode)**: the AI's code runs by itself, the output goes back to the AI, and it fixes its own errors (up to 3 tries) |
+| 📂 | **Workspace folder**: attach files (or drag & drop), the AI's code can open them by name |
+| 🧩 | **9 modes**: General, Code, Python Runner, Data Analysis, Debugging, Code Explainer, Explain Simply, Game Design, Translation |
+| 💬 | **Streaming chat** with stop (`Esc`), regenerate, edit last message |
+| 💾 | **Saved chats**: search, rename, pin, delete, export to Markdown / JSON |
+| 🎨 | **Clean, sharp interface**: syntax highlighting, line numbers, copy / download per code block, dark + light theme |
+| 📊 | **Context meter** and **speed stats** (tokens/sec, time to first word) |
+| 🔁 | **Switch models** from the sidebar without restarting |
+| ⌨️ | **Keyboard shortcuts**: `Ctrl N`, `Ctrl K`, `Ctrl Shift C` (copy last code), `Ctrl Shift R` (run last code) |
+| 🎮 | **GPU auto-fallback** to CPU |
+| 🔒 | **Local only**: 127.0.0.1, secret token, other websites are blocked |
 | 🖥️ | **Terminal mode** and **demo mode** (try the UI without a model) |
 
 ---
@@ -52,6 +47,7 @@ AlExecutor used to answer one hard-coded question. Now it is a full chat app wit
  ┣ 🛠️ AlExecutor.spec                      ← PyInstaller config (fixed)
  ┣ ▶️ run.bat / demo.bat / build.bat       ← double-click helpers
  ┣ ⚙️ config.json                          ← created automatically (your settings)
+ ┣ 📂 workspace/                           ← files your code can read and write
  ┗ 💾 chats/                               ← created automatically (saved chats)
 ```
 
@@ -111,7 +107,7 @@ Creativity, answer length and the others are changed live from the ⚙️ button
 
 ## ⚠️ Safety note
 
-The **▶ Run** button runs the code **on your computer, with your permissions**. Read AI-written code before running it. Code is stopped after the time limit (10 s by default).
+The **▶ Run** button runs the code **on your computer, with your permissions**. Read AI-written code before running it. Auto-run stops code after 20 s, the Run button after 300 s (both changeable in ⚙️ Settings).
 
 ---
 
