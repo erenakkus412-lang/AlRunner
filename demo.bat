@@ -1,4 +1,7 @@
 @echo off
 chcp 65001 >nul
-python AlExecutor.py --demo
+title AlExecutor
+where py >nul 2>nul && (py -3 AlExecutor.py --demo %* & goto son)
+python AlExecutor.py --demo %*
+:son
 pause
